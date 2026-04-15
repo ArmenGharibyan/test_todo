@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { useRef, useState } from "react";
 
-function App() {
+const App = () => {
+  const todoRef = useRef();
+  const [todos, setTodos] = useState([]);
+
+  function addTodo() {
+    setTodos([
+      ...todos,
+      {
+        id: crypto.randomUUID(),
+        text: todoRef.current.value,
+        checked: false,
+      },
+    ]);
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <input ref={todoRef} type="text" />
+      <button onClick={addTodo}>+</button>
+      <div>
+        {Array.isArray(todos) && todos.length > 0
+          ? todos.map((todo) => {
+              return (
+                <div key={todo.id}>
+                  <input type="checkbox" />
+                  <span>{todo.text}</span>
+                  <button>delete</button>
+                  <button>edit</button>
+                </div>
+              );
+            })
+          : null}
+      </div>
     </div>
   );
-}
+};
 
 export default App;
